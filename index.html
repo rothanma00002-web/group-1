@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // กำหนด Flex Message (Carousel Structure)
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                type: "carousel",
+                contents: [
+                    {
+                        type: "bubble",
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            contents: [
+                                {
+                                    type: "image",
+                                    url: "https://img5.pic.in.th/file/secure-sv1/63ce49c3815f0d5dc.png",
+                                    size: "full",
+                                    animated: true,
+                                    aspectMode: "cover",
+                                    aspectRatio: "2.3:3"
+                                },
+                                {
+                                    type: "button",
+                                    action: {
+                                        type: "uri",
+                                        label: "ดูข้อมูล",
+                                        uri: "https://liff.line.me/2008886727-ZptvUKNb"
+                                    },
+                                    position: "absolute",
+                                    offsetTop: "83%",
+                                    offsetEnd: "30%",
+                                    offsetStart: "35%"
+                                }
+                            ],
+                            paddingAll: "none"
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img2.pic.in.th/167b8cb4158542aac.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            animated: true,
+                            action: {
+                                type: "uri",
+                                uri: "https://youtube.com/shorts/i8mNE4fTeV8?feature=share"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "สามก๊กภาค 1 สงครามวีรบุรุษ",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "นตท.คณัชนาถ พ. 1704",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img2.pic.in.th/2a8de0bdf1f749587.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            animated: true,
+                            action: {
+                                type: "uri",
+                                uri: "https://youtube.com/shorts/n-Vxsuefpgs?si=KvHPONMJoKV_zo4D"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "แมวขาวชะตาฟ้า",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "นตท.ชวภณ ม. 1707",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        type: "bubble",
+                        hero: {
+                            type: "image",
+                            url: "https://img5.pic.in.th/file/secure-sv1/3ab4803057299d05b.png",
+                            size: "full",
+                            aspectMode: "cover",
+                            aspectRatio: "2.9:3",
+                            animated: true,
+                            action: {
+                                type: "uri",
+                                uri: "https://youtube.com/shorts/Y0k1CmRYRwM?si=PAQHCZD427xahK-Y"
+                            }
+                        },
+                        body: {
+                            type: "box",
+                            layout: "vertical",
+                            backgroundColor: "#9370DB",
+                            contents: [
+                                {
+                                    type: "text",
+                                    text: "บริหารคน เหนือตำรา",
+                                    weight: "bold",
+                                    size: "md",
+                                    color: "#4A148C",
+                                    wrap: true
+                                },
+                                {
+                                    type: "text",
+                                    text: "นตท.ชัยธนา น.",
+                                    size: "sm",
+                                    color: "#6A1B9A",
+                                    wrap: true
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        // ฟังก์ชันช่วยในการสลับการแสดงข้อความ
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            const target = document.getElementById(id);
+            if (target) target.style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // เริ่มต้น LIFF
+                await liff.init({ liffId: "2007236505-Lbr300GA" });  
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                // ตรวจสอบความพร้อมของ API แชร์
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("API shareTargetPicker ไม่รองรับ (โปรดเปิดในแอป LINE)");
+                }
+
+                // ปิดข้อความโหลดเมื่อพร้อมแชร์
+                document.getElementById("loadingMsg").style.display = "none";
+
+                // เปิดตัวเลือกการแชร์
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    // ผู้ใช้กด 'ยกเลิก' การแชร์
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error("Share Error:", err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาดในการแชร์: <br> ${err.message || 'ไม่ทราบสาเหตุ'}`;
+                displayMessage('errorMsg'); 
+                // ไม่ปิดหน้าต่างทันทีเพื่อให้เห็น Error
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
